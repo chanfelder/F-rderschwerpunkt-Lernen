@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Förderschwerpunkt Lernen – Wege an der Realschule</title>
+<meta name="claude:search" content="Interaktive Übersicht zu Wegen an der Realschule mit und ohne Förderschwerpunkt Lernen. Anklickbare Felder öffnen literaturbasierte Erklärungen, Chancen, Risiken und Gesprächsimpulse für Elterngespräche und Kollegium. Ähnlich einem interaktiven Infografik-Lernmodul zur sonderpädagogischen Förderung.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--tx:#1f2430;--mut:#5b6275;--bd:#d9d4ea;--p:#7b3fc4;--pl:#efe6fb;--b:#1d78c8;--bl:#e3f1fc;--g:#2e8b3d;--gl:#e5f5e6;--o:#d9731b;--ol:#fdebd9;--pro:#2e8b3d;--con:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15141b;--card:#201f29;--tx:#ececf2;--mut:#a5a8b8;--bd:#383650;--p:#b98cf0;--pl:#2d2342;--b:#6db6f0;--bl:#182a3a;--g:#6fcf7d;--gl:#1c2f20;--o:#f0a060;--ol:#3a2a1a;--pro:#6fcf7d;--con:#f08a7c}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 8px;max-width:1100px;margin:auto}h1{margin:0 0 4px;font-size:1.45rem}header p{margin:0;color:var(--mut)}
+nav{max-width:1100px;margin:10px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+nav button,.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--p);color:#fff;border-color:var(--p)}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+.hint{font-size:.9rem;color:var(--mut);margin:0 0 12px}
+.node{display:block;width:100%;text-align:left;border:2px solid var(--c);background:var(--cl);color:var(--tx);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.node:hover,.node:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.18);outline:none}
+.node b{display:block}.node small{color:var(--mut);display:block;margin-top:2px}
+.node[aria-pressed=true]{box-shadow:0 0 0 3px var(--c)}
+.P{--c:var(--p);--cl:var(--pl)}.B{--c:var(--b);--cl:var(--bl)}.G{--c:var(--g);--cl:var(--gl)}.O{--c:var(--o);--cl:var(--ol)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.col>h2{font-size:1rem;margin:4px 0 0;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.arrow{text-align:center;color:var(--mut);line-height:1}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.wide{margin-top:16px}
+.start{max-width:420px;margin:0 auto 14px}
+#panel{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--card);border-left:1px solid var(--bd);box-shadow:-8px 0 30px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:18px 18px calc(30px + env(safe-area-inset-bottom,0px));padding-top:calc(18px + env(safe-area-inset-top,0px));z-index:20}
+#panel.open{transform:none}
+#panel h3{margin:0 30px 6px 0;font-size:1.25rem}#panel h4{margin:16px 0 4px;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+#panel p,#panel ul{margin:0 0 8px}#panel ul{padding-left:20px}
+#close{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;border:0;background:var(--pl);color:var(--tx);width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.kurz{background:var(--pl);border-radius:10px;padding:10px 12px}
+.pro li::marker{color:var(--pro)}.con li::marker{color:var(--con)}
+.imp{border-left:4px solid var(--p);padding:6px 10px;background:var(--pl);border-radius:0 8px 8px 0}
+.lit{font-size:.88rem;color:var(--mut)}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px}
+.box h3{margin:0 0 6px}.box.pro h3{color:var(--pro)}.box.con h3{color:var(--con)}
+.box li{margin-bottom:6px}
+.note{font-size:.88rem;color:var(--mut);border:1px dashed var(--bd);border-radius:10px;padding:10px 12px;margin-top:18px}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:10}#scrim.on{display:block}
+@media(max-width:760px){.grid,.two{grid-template-columns:1fr}}
+@media print{#panel,#scrim,nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Förderschwerpunkt Lernen – Wege an der Realschule</h1>
+<p>Interaktive Vertiefung zur Gesprächsübersicht: Felder anklicken, Hintergründe, Chancen, Risiken und Literatur lesen.</p>
+</header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-v="map">Wegekarte</button>
+<button role="tab" aria-selected="false" data-v="pc">Vorteile &amp; Nachteile</button>
+<button role="tab" aria-selected="false" data-v="lit">Literatur</button>
+</nav>
+<main>
+<section id="map">
+<p class="hint">Tipp: Jedes Feld ist anklickbar. Von oben nach unten folgt der Weg der Entscheidungen.</p>
+<div class="start"><button class="node P" data-id="start"><b>🏫 Realschule – Ausgangspunkt</b><small>Was heißt „Feststellung des Förderbedarfs“?</small></button></div>
+<div class="grid">
+<div class="col">
+<h2>Pfad 1 · mit Förderschwerpunkt Lernen</h2>
+<button class="node P" data-id="lernen"><b>Kind bekommt den Förderschwerpunkt Lernen</b></button>
+<div class="arrow">▼</div>
+<button class="node P" data-id="alltag1"><b>Das bedeutet im Schulalltag</b></button>
+<div class="row">
+<button class="node P" data-id="material"><b>📄 Differenziertes Material</b></button>
+<button class="node P" data-id="team"><b>👥 Individuelle Unterstützung (SoPä, Team)</b></button>
+<button class="node P" data-id="keinenoten"><b>🚫 Keine Noten</b></button>
+</div>
+<div class="arrow">▼</div>
+<div class="row">
+<button class="node G" data-id="aufgehoben"><b>✔ Förderschwerpunkt wird aufgehoben</b></button>
+<button class="node O" data-id="nichtauf"><b>✖ Förderschwerpunkt wird nicht aufgehoben</b></button>
+</div>
+<div class="arrow">▼</div>
+<div class="row">
+<button class="node G" data-id="erg1"><b>🎓 Ergebnis: erster Schulabschluss</b><small>Hauptschulabschluss</small></button>
+<button class="node O" data-id="erg2"><b>📜 Ergebnis: zweiter Schulabschluss</b><small>+ theoriereduzierte Ausbildung</small></button>
+</div>
+</div>
+<div class="col">
+<h2>Pfad 2 · ohne Förderschwerpunkt</h2>
+<button class="node B" data-id="keinfsp"><b>Kind bekommt keinen Förderschwerpunkt</b></button>
+<div class="arrow">▼</div>
+<button class="node B" data-id="alltag2"><b>Das bedeutet: kein Rechtsanspruch auf Angebote des FSP Lernen</b></button>
+<div class="row">
+<button class="node B" data-id="material2"><b>📄 Differenziertes Material</b></button>
+<button class="node B" data-id="team2"><b>👥 Unterstützung (SoPä, Team)</b></button>
+<button class="node B" data-id="noten"><b>✔ Noten</b></button>
+</div>
+<div class="arrow">▼</div>
+<div class="row">
+<button class="node B" data-id="schafft"><b>✔ Schüler schafft die Anforderungen</b></button>
+<button class="node B" data-id="schafftnicht"><b>✖ Schüler schafft sie nicht</b></button>
+</div>
+<div class="arrow">▼</div>
+<div class="row">
+<button class="node B" data-id="ergr"><b>🎓 Ergebnis: Realschulabschluss</b></button>
+<button class="node B" data-id="neueschule"><b>🏫 Ergebnis: neue Schule suchen</b><small>Haupt-, Gesamt- oder Förderschule</small></button>
+</div>
+</div>
+</div>
+<div class="wide">
+<div class="arrow">▼ (Pfad 1, ohne Aufhebung)</div>
+<button class="node P" data-id="bvb"><b>Berufsvorbereitende Bildungsmaßnahme (BvB-Reha)</b><small>Kompetenzanalyse → Berufsfelder → Praktikum → Förderunterricht · meist bis 12 Monate</small></button>
+<div class="arrow">▼</div>
+<button class="node P" data-id="ausb"><b>💼 Weitere Ausbildungsmöglichkeiten</b><small>dual · schulisch · theoriereduziert · Umschulung · Weiterqualifizierung</small></button>
+</div>
+</section>
+
+<section id="pc" hidden>
+<p class="hint">Gebündelte Abwägung für das Elterngespräch und die kollegiale Beratung. Detailbelege stehen in den einzelnen Feldern.</p>
+<div class="two">
+<div class="box pro"><h3>Mögliche Vorteile des Förderstatus</h3><ul>
+<li>Rechtsanspruch auf sonderpädagogische Unterstützung und zusätzliche Ressourcen (Sonderpädagog*innen, multiprofessionelles Team).</li>
+<li>Zieldifferenter Unterricht: Lernziele werden am individuellen Entwicklungsstand ausgerichtet, nicht am Regelanspruch.</li>
+<li>Entlastung vom Notendruck, Verzicht auf Noten zugunsten von Lernberichten.</li>
+<li>Geschützter Rahmen für Lernerfolge; stabilere Lernfreude und Selbstwirksamkeit sind möglich.</li>
+<li>Zugang zu Reha-Leistungen der Bundesagentur für Arbeit (z. B. BvB-Reha) und theoriereduzierten Ausbildungen.</li>
+<li>Planbare, verbindliche Förderung und Dokumentation (Förderplan, Überprüfung mindestens jährlich).</li>
+</ul></div>
+<div class="box con"><h3>Mögliche Nachteile und Risiken</h3><ul>
+<li>Etikettierungs-Effekt: Stigmatisierung durch Mitschüler*innen, Lehrkräfte und später ggf. Arbeitgeber.</li>
+<li>Ressourcen-Etikettierungs-Dilemma: Unterstützung gibt es nur über eine Zuschreibung.</li>
+<li>Erwartungseffekte: Niedrigere Erwartungen können Leistungen bremsen (Pygmalion-Effekt).</li>
+<li>Der Realschulabschluss ist im zieldifferenten Bildungsgang nicht regulär erreichbar.</li>
+<li>Abschluss: Der Hauptschulabschluss ist an Bedingungen geknüpft; der Abschluss im FSP Lernen ist am Arbeitsmarkt weniger anschlussfähig.</li>
+<li>Fehlende Noten erschweren Bewerbungen und Vergleichbarkeit.</li>
+</ul></div>
+</div>
+<div class="note">Die Forschung zeigt kein einheitliches Bild: Entscheidend sind Qualität von Unterricht, Förderung und Haltung der Beteiligten, weniger der Förderort allein (Kocaj et al., 2014; Klemm, 2015).</div>
+</section>
+
+<section id="lit" hidden>
+<p class="hint">Alle im Tool verwendeten Quellen.</p>
+<div id="litlist" class="box"></div>
+<div class="note"><b>Hinweis zur Verlässlichkeit:</b> Die Erklärungen fassen Fachliteratur und die Rechtslage (NRW) zusammen und wurden ohne Live-Abgleich der Primärquellen erstellt. Rechtsvorschriften (AO-SF, SchulG, SGB III) ändern sich; bitte Zitate, Paragrafen und Regelungen vor einer Weitergabe prüfen. Das Tool ersetzt keine individuelle Beratung.</div>
+</section>
+</main>
+
+<div id="scrim"></div>
+<aside id="panel" aria-live="polite" tabindex="-1"><button id="close" aria-label="Schließen">✕</button><div id="pc2"></div></aside>
+
+<script>
+const L={
+kmk:"KMK (1999): Empfehlungen zum Förderschwerpunkt Lernen. Bonn: Sekretariat der KMK.",
+kmk2:"KMK (2011): Inklusive Bildung von Kindern und Jugendlichen mit Behinderungen in Schulen. Beschluss vom 20.10.2011.",
+aosf:"Ausbildungsordnung sonderpädagogische Förderung (AO-SF), Nordrhein-Westfalen, in der jeweils gültigen Fassung.",
+schulg:"Schulgesetz NRW (SchulG), insbesondere §§ 1, 19–20.",
+brk:"UN-Behindertenrechtskonvention (2006/2009), Art. 24 (Bildung).",
+wocken:"Wocken, H. (2000). Leistung, Intelligenz und Soziallage von Schülern mit Lernbeeinträchtigungen. Zeitschrift für Heilpädagogik, 51(11), 492–503.",
+kocaj:"Kocaj, A., Kuhl, P., Kroth, A. J., Pant, H. A. & Stanat, P. (2014). Wo lernen Kinder mit sonderpädagogischem Förderbedarf besser? Kölner Zeitschrift für Soziologie und Sozialpsychologie, 66, 165–191.",
+klemm:"Klemm, K. (2015). Inklusion in Deutschland. Eine bildungsstatistische Analyse. Gütersloh: Bertelsmann Stiftung.",
+fuessel:"Füssel, H.-P. & Kretschmann, R. (1993). Gemeinsamer Unterricht für behinderte und nichtbehinderte Kinder. Neuwied: Luchterhand.",
+goffman:"Goffman, E. (1963). Stigma: Notes on the Management of Spoiled Identity. Englewood Cliffs: Prentice-Hall.",
+marsh:"Marsh, H. W. (1987). The big-fish-little-pond effect on academic self-concept. Journal of Educational Psychology, 79(3), 280–295.",
+schumann:"Schumann, B. (2007). „Ich schäme mich ja so!“ Die Sonderschule für Lernbehinderte als „Schule der Armen“. Bad Heilbrunn: Klinkhardt.",
+rosenthal:"Rosenthal, R. & Jacobson, L. (1968). Pygmalion in the Classroom. New York: Holt, Rinehart & Winston.",
+bbb:"Autorengruppe Bildungsberichterstattung (2022). Bildung in Deutschland 2022. Bielefeld: wbv.",
+sgb:"Sozialgesetzbuch III (SGB III), §§ 51 ff. (Berufsvorbereitende Bildungsmaßnahmen) und §§ 112 ff. (Teilhabe am Arbeitsleben).",
+bbig:"Berufsbildungsgesetz (BBiG) §§ 64–66 und Handwerksordnung (HwO) § 42r: Ausbildung von Menschen mit Behinderung, Fachpraktikerregelungen.",
+hattie:"Hattie, J. (2009). Visible Learning. London: Routledge."
+};
+const N={
+start:{t:"Realschule – Ausgangspunkt",k:"Am Anfang steht die Frage, ob und wie sonderpädagogische Unterstützung notwendig ist.",h:"In NRW wird ein sonderpädagogischer Unterstützungsbedarf im AO-SF-Verfahren festgestellt, auf Antrag der Eltern oder der Schule. Beteiligt sind Lehrkräfte der allgemeinen Schule und der Förderschule; Eltern werden angehört und können ihre Sicht einbringen. Die Feststellung ist keine Intelligenzdiagnose, sondern eine pädagogische Einschätzung des Unterstützungsbedarfs im Lernen. Seit der UN-BRK gilt der Grundsatz, Bildung gemeinsam und wohnortnah zu ermöglichen.",v:["Transparentes, rechtlich geregeltes Verfahren","Eltern sind beteiligt"],n:["Das Verfahren kann als Etikettierung erlebt werden","Der Zeitpunkt der Feststellung beeinflusst die Förderchancen"],i:"Was beschäftigt Sie am meisten, wenn Sie an die nächsten Schuljahre denken?",l:["aosf","schulg","brk","kmk2"]},
+lernen:{t:"Förderschwerpunkt Lernen",k:"Erhebliche, länger andauernde Beeinträchtigungen der Lernentwicklung, die besondere Unterstützung nötig machen.",h:"Nach den KMK-Empfehlungen (1999) liegt der Förderschwerpunkt Lernen vor, wenn Lernprozesse über längere Zeit beeinträchtigt sind und die Schüler*innen den Anforderungen allgemeiner Schulen ohne zusätzliche Unterstützung nicht gerecht werden. Die betroffenen Kinder sind sehr heterogen: Häufig spielen Soziallage, Sprache und Lernumgebung eine große Rolle (Wocken, 2000). Der Förderschwerpunkt beschreibt daher einen Bedarf, keine feste Eigenschaft des Kindes.",v:["Anspruch auf sonderpädagogische Förderung und zusätzliche Ressourcen","Lernziele orientieren sich am individuellen Entwicklungsstand (zieldifferent)"],n:["Zuschreibung kann Selbstbild und Fremdbild prägen (Goffman, 1963)","Zusammenhang mit sozialer Benachteiligung: Kinder aus ärmeren Familien sind überrepräsentiert (Wocken, 2000; Schumann, 2007)"],i:"Wie erleben Sie Ihr Kind beim Lernen, was gelingt gut, wo braucht es Hilfe?",l:["kmk","wocken","goffman","schumann","aosf"]},
+alltag1:{t:"Schulalltag mit Förderschwerpunkt Lernen",k:"Zieldifferenter Unterricht mit individueller Förderung und Lernberichten statt Noten.",h:"Zieldifferent bedeutet, dass das Kind nicht dieselben Lernziele wie die Klasse verfolgt, sondern an eigenen, im Förderplan festgelegten Zielen arbeitet. Der Förderplan wird regelmäßig überprüft und fortgeschrieben. Die allgemeine Schule und die Sonderpädagogik arbeiten dazu im multiprofessionellen Team zusammen. Die tatsächliche Qualität hängt stark von Personal, Teamarbeit und Haltung der Schule ab.",v:["Passung zwischen Aufgaben und Lernstand","Verbindliche Förderplanung und Dokumentation"],n:["Gefahr, dass Schüler*innen im Unterricht „nebenherlaufen“","Ressourcen sind begrenzt und häufig knapp (Klemm, 2015)"],i:"Wie kann das Kind trotz eigener Ziele Teil der Klassengemeinschaft bleiben?",l:["aosf","klemm","kocaj"]},
+material:{t:"Differenziertes Material",k:"Aufgaben und Texte werden in Umfang, Schwierigkeit und Darstellung angepasst.",h:"Binnendifferenzierung gehört zu den zentralen Merkmalen guten Unterrichts bei heterogenen Lerngruppen. Material kann kleinschrittiger, bildgestützt oder sprachlich vereinfacht sein. Evidenz zu wirksamen Elementen wie klarer Struktur, Rückmeldung und Lernstrategien findet sich bei Hattie (2009). Entscheidend ist, dass das Material herausfordert, ohne zu überfordern.",v:["Erfolgserlebnisse werden wahrscheinlicher","Kinder können aktiv teilnehmen"],n:["Unterschiedliches Material kann sichtbar machen, „wer anders ist“","Hoher Vorbereitungsaufwand für Lehrkräfte"],i:"Welche Materialformen helfen Ihrem Kind zu Hause?",l:["hattie","kmk"]},
+team:{t:"Individuelle Unterstützung durch Sonderpädagogik und multiprofessionelles Team",k:"Sonderpädagog*innen, Fachlehrkräfte und ggf. Schulsozialarbeit begleiten das Kind.",h:"Sonderpädagog*innen beraten, diagnostizieren, fördern und planen gemeinsam mit den Fachlehrkräften. Je nach Schule kommen Schulsozialarbeit, Integrationshilfe oder Therapeuten hinzu. Die Ressourcenzuweisung ist an die Feststellung gekoppelt, was das sogenannte Ressourcen-Etikettierungs-Dilemma begründet (Füssel & Kretschmann, 1993).",v:["Zusätzliche Fachkompetenz im Kollegium","Entlastung der Fachlehrkräfte"],n:["Sonderpädagog*innen sind oft nur stundenweise anwesend","Ressourcen sind an die Zuschreibung gekoppelt"],i:"Wer ist im Alltag Ansprechperson für Sie?",l:["fuessel","klemm","aosf"]},
+keinenoten:{t:"Keine Noten",k:"Statt Ziffernnoten gibt es Lern- und Entwicklungsberichte.",h:"Bei zieldifferenter Förderung wäre der Vergleich mit den Klassenzielen nicht aussagekräftig. Deshalb erhalten die Schüler*innen Berichtszeugnisse, die Lernfortschritte beschreiben. Pädagogisch kann das Druck nehmen und Fortschritte sichtbar machen. Zugleich sind Berichte für Außenstehende schwerer einzuordnen, zum Beispiel bei Bewerbungen.",v:["Weniger Notendruck, Fokus auf individuellen Fortschritt","Differenziertere Rückmeldung"],n:["Fehlende Vergleichbarkeit bei Bewerbungen","Kinder können den Unterschied als Ausgrenzung erleben"],i:"Was soll ein Zeugnis für Ihr Kind leisten?",l:["aosf","hattie"]},
+aufgehoben:{t:"Förderschwerpunkt wird aufgehoben",k:"Bei entsprechenden Leistungen kann der Förderbedarf nach Überprüfung enden.",h:"Der Förderbedarf wird mindestens jährlich überprüft. Wenn sich Leistungen und Lernentwicklung so entwickeln, dass das Kind den Anforderungen mit den allgemeinen Mitteln gerecht wird, kann der Förderstatus aufgehoben werden. Dies ist nach der AO-SF vorgesehen, aber nicht automatisch. Die Aufhebung setzt zuverlässige Lernfortschritte voraus.",v:["Anschluss an den Regelbildungsgang möglich","Mehr Wahlmöglichkeiten bei Abschlüssen"],n:["Mit dem Status entfallen auch die zusätzlichen Ressourcen","Übergang kann Druck erzeugen"],i:"Welche Fortschritte müssten wir sehen, um über eine Aufhebung zu sprechen?",l:["aosf","kmk2"]},
+nichtauf:{t:"Förderschwerpunkt wird nicht aufgehoben",k:"Das Kind bleibt im zieldifferenten Bildungsgang und strebt den dort vorgesehenen Abschluss an.",h:"Bleibt der Bedarf bestehen, wird die zieldifferente Förderung bis zum Ende der Schulzeit fortgesetzt. Der erreichbare Abschluss richtet sich nach dem Bildungsgang Lernen (AO-SF). Wichtig ist, frühzeitig die Berufsorientierung und den Übergang in Ausbildung vorzubereiten.",v:["Verlässliche, durchgehende Unterstützung","Früh angelegte Berufsorientierung"],n:["Eingeschränkte Abschlussoptionen","Nachträglicher Wechsel in den Regelbildungsgang ist erschwert"],i:"Welche beruflichen Wünsche hat Ihr Kind, und wie lassen sie sich früh vorbereiten?",l:["aosf","bbb"]},
+erg1:{t:"Ergebnis: erster Schulabschluss",k:"Die Schüler*innen erreichen den Hauptschulabschluss.",h:"Wird der Förderbedarf aufgehoben und werden die Anforderungen erfüllt, kann der Hauptschulabschluss erworben werden. Er öffnet den Zugang zur dualen Ausbildung und zu weiterführenden Bildungswegen. Die genauen Voraussetzungen und Prüfungen regelt die AO-SF; sie sollten im Einzelfall mit der Schule geklärt werden.",v:["Anerkannter, anschlussfähiger Abschluss","Zugang zu regulärer dualer Ausbildung"],n:["Der Arbeitsmarkt für Absolvent*innen mit niedrigeren Abschlüssen ist angespannt (Bildungsbericht)"],i:"Welche Ausbildungsrichtungen kämen in Frage?",l:["aosf","bbb"]},
+erg2:{t:"Ergebnis: zweiter Schulabschluss und theoriereduzierte Ausbildung",k:"Der Abschluss im Bildungsgang Lernen führt häufig in Maßnahmen zur Berufsvorbereitung und theoriereduzierte Ausbildungen.",h:"Der Abschluss im Förderschwerpunkt Lernen wird am Arbeitsmarkt nicht immer wie ein Hauptschulabschluss gewertet. Viele Jugendliche gehen deshalb in berufsvorbereitende Maßnahmen oder Ausbildungen nach §§ 64–66 BBiG bzw. § 42r HwO (Fachpraktiker*in). Diese sind inhaltlich auf Praxis ausgerichtet. Das Bildungsberichts-Monitoring zeigt, dass der Übergang in Ausbildung für diese Gruppe oft verzögert oder mit Umwegen verläuft (Bildungsbericht 2022). Hinweis: Die Bezeichnung „zweiter Schulabschluss“ der Abbildung sollte im Gespräch mit der Schule präzise geklärt werden.",v:["Angepasste Ausbildung mit starkem Praxisbezug","Unterstützung durch die Bundesagentur für Arbeit"],n:["Geringere Anschlussfähigkeit und Aufstiegsmöglichkeiten","Gefahr von Maßnahmekarrieren"],i:"Welche Unterstützung wünschen Sie sich bei der Berufswahl?",l:["bbb","bbig","sgb","aosf"]},
+keinfsp:{t:"Kind bekommt keinen Förderschwerpunkt",k:"Das Kind wird im Regelbildungsgang unterrichtet und nach den Zielen der Realschule bewertet.",h:"Auch ohne Förderstatus besteht ein Anspruch auf individuelle Förderung (§ 1 SchulG NRW) und ggf. auf Nachteilsausgleich, etwa bei Lese-Rechtschreib-Schwierigkeiten. Es fehlen jedoch die zusätzlichen sonderpädagogischen Ressourcen. Welche Hilfen tatsächlich bereitstehen, unterscheidet sich je nach Schule erheblich.",v:["Kein Etikett, Teilhabe am regulären Bildungsgang","Realschulabschluss bleibt erreichbar"],n:["Weniger Ressourcen und weniger verbindliche Förderung","Gefahr des Scheiterns ohne ausreichende Unterstützung"],i:"Welche Unterstützung gibt es an der Schule unabhängig vom Förderstatus?",l:["schulg","kocaj","klemm"]},
+alltag2:{t:"Kein rechtlicher Anspruch auf Angebote des FSP Lernen",k:"Maßnahmen wie zieldifferente Förderung und Berichtszeugnis stehen nicht automatisch zu.",h:"Ohne Feststellung gelten die Anforderungen der Realschule. Unterstützung ist möglich, aber freiwillig und ressourcenabhängig (z. B. Förderunterricht, Nachteilsausgleich). Dem steht gegenüber, dass Kinder in leistungsstarken Klassen eher ihr Selbstkonzept senken können (Big-Fish-Little-Pond-Effekt; Marsh, 1987).",v:["Gleiche Lernziele wie die Mitschüler*innen","Weniger Stigmatisierungsrisiko"],n:["Selbstkonzept kann bei dauerhaftem Misserfolg leiden (Marsh, 1987)","Kein Anspruch auf Sonderpädagogik"],i:"Wie belastbar ist Ihr Kind bei Misserfolgen?",l:["marsh","schulg"]},
+material2:{t:"Differenziertes Material ohne Förderstatus",k:"Lehrkräfte können Material anpassen, sind aber nicht dazu verpflichtet.",h:"Binnendifferenzierung ist Teil guten Unterrichts, ihr Umfang liegt im Ermessen der Lehrkraft. Ohne Förderplan fehlen verbindliche Ziele und Dokumentation. Eltern sollten Absprachen schriftlich festhalten.",v:["Flexibel einsetzbar","Ohne Zuschreibung"],n:["Unverbindlich","Abhängig von einzelnen Lehrkräften"],i:"Was wurde konkret vereinbart?",l:["hattie","schulg"]},
+team2:{t:"Unterstützung ohne Förderstatus",k:"Schulsozialarbeit, Beratung und Förderangebote sind begrenzt verfügbar.",h:"Auch ohne Feststellung können Beratungslehrkräfte, Schulsozialarbeit und schulinterne Förderangebote genutzt werden. Sonderpädagogische Ressourcen sind jedoch an die Feststellung gekoppelt (Füssel & Kretschmann, 1993).",v:["Niedrigschwellig zugänglich"],n:["Meist weniger Stunden und Fachkompetenz"],i:"Welche Angebote kennen Sie bereits?",l:["fuessel","klemm"]},
+noten:{t:"Noten",k:"Leistungen werden nach den Maßstäben der Realschule benotet.",h:"Noten ermöglichen Vergleichbarkeit und sind für Bewerbungen und weiterführende Schulen relevant. Sie können bei dauerhaft schwachen Leistungen jedoch demotivieren und das Selbstkonzept senken (Marsh, 1987). Rückmeldungen sollten deshalb mit konkreten Lernschritten verbunden werden.",v:["Vergleichbarkeit und Anschlussfähigkeit"],n:["Demotivation bei Dauer-Misserfolg"],i:"Wie geht Ihr Kind mit schlechten Noten um?",l:["marsh","hattie"]},
+schafft:{t:"Schüler schafft die Anforderungen der Realschule",k:"Der Realschulabschluss wird erreicht.",h:"Der Realschulabschluss öffnet den Zugang zu dualer Ausbildung, Berufsfachschule und weiterführenden Bildungsgängen bis zum Abitur auf Umwegen.",v:["Breite Anschlussmöglichkeiten"],n:["Dauerhafte Anstrengung nötig"],i:"Welche Unterstützung hilft zur Zielerreichung?",l:["bbb"]},
+schafftnicht:{t:"Schüler schafft die Anforderungen nicht",k:"Es droht ein Schulwechsel.",h:"Wiederholtes Nichterreichen führt zu Klassenwiederholung oder Schulwechsel. Studien zur Klassenwiederholung zeigen, dass sie im Schnitt wenig Wirkung hat und das Selbstkonzept belastet. Frühzeitige Beratung kann einen Förderbedarf rechtzeitig klären.",v:["Chance auf passendere Schulform"],n:["Belastender Beziehungsabbruch","Verlust von Anschlüssen"],i:"Wann sollten wir spätestens gemeinsam über Alternativen sprechen?",l:["bbb","kocaj"]},
+ergr:{t:"Ergebnis: Realschulabschluss",k:"Regulärer mittlerer Schulabschluss.",h:"Der Realschulabschluss gilt als solider mittlerer Abschluss mit guten Ausbildungsmöglichkeiten.",v:["Breite Berufs- und Bildungsoptionen"],n:["–"],i:"Welche Berufe interessieren Ihr Kind?",l:["bbb"]},
+neueschule:{t:"Ergebnis: neue Schule suchen",k:"Wechsel an Haupt-, Gesamt- oder Förderschule.",h:"Ein Wechsel bedeutet Beziehungsabbruch und neue Anforderungen. Er kann aber zu besserer Passung führen. Beratung durch Schulaufsicht und Schulpsychologie hilft bei der Entscheidung.",v:["Passungschance"],n:["Verlust sozialer Bindungen"],i:"Was bräuchte Ihr Kind für einen guten Neustart?",l:["kocaj","schulg"]},
+bvb:{t:"Berufsvorbereitende Bildungsmaßnahme (BvB-Reha)",k:"Eine Maßnahme der Bundesagentur für Arbeit mit Kompetenzanalyse, Berufsfelderkundung, Praktikum und Förderunterricht.",h:"BvB-Reha richtet sich an junge Menschen mit Behinderung, die zur Ausbildungsreife begleitet werden. Typischer Ablauf: Kompetenz- und Stärkenanalyse, Kennenlernen von Berufsfeldern, Betriebspraktikum, Förderunterricht und Bewerbungstraining. Die Dauer beträgt meist bis zu 12 Monate und kann verlängert werden (SGB III).",v:["Praxisnahe Orientierung","Individuelle Begleitung zur Ausbildung"],n:["Zeitverzögerung vor Ausbildungsbeginn","Wirkung hängt vom Träger und Praktikumsplatz ab"],i:"Welche Stärken sollen die Maßnahme leiten?",l:["sgb","bbb"]},
+ausb:{t:"Weitere Ausbildungsmöglichkeiten",k:"Duale und schulische Ausbildung, theoriereduzierte Berufe, Umschulung und Weiterqualifizierung.",h:"Nach der Schule stehen verschiedene Wege offen: duale Ausbildung, schulische Ausbildung (z. B. Pflege, Erziehung), theoriereduzierte Ausbildung wie Fachpraktiker*in (§§ 64–66 BBiG, § 42r HwO), Umschulung und spätere Weiterbildung. Höhere Abschlüsse können nachgeholt werden. Durchlässigkeit ist formal gegeben, praktisch aber nicht immer leicht (Bildungsbericht).",v:["Mehrere Wege, spätere Aufstiege möglich"],n:["Niedrigere Abschlüsse erschweren den Zugang"],i:"Welche Wege sind für Sie realistisch, welche wünschenswert?",l:["bbig","sgb","bbb"]}
+};
+const $=s=>document.querySelector(s),panel=$('#panel'),scrim=$('#scrim');
+let last=null;
+const list=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function open(id,btn){const d=N[id];if(!d)return;
+document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+$('#pc2').innerHTML='<h3>'+d.t+'</h3><p class="kurz">'+d.k+'</p><h4>Hintergrund</h4><p>'+d.h+'</p><h4>Chancen</h4><div class="pro">'+list(d.v)+'</div><h4>Risiken</h4><div class="con">'+list(d.n)+'</div><h4>Gesprächsimpuls</h4><p class="imp">'+d.i+'</p><h4>Literatur</h4><div class="lit">'+list(d.l.map(k=>L[k]))+'</div>';
+panel.classList.add('open');scrim.classList.add('on');panel.scrollTop=0;last=btn;panel.focus()}
+function shut(){panel.classList.remove('open');scrim.classList.remove('on');document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed','false'));if(last)last.focus()}
+document.querySelectorAll('.node').forEach(b=>b.addEventListener('click',()=>open(b.dataset.id,b)));
+$('#close').onclick=shut;scrim.onclick=shut;document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{shut();document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['map','pc','lit'].forEach(v=>$('#'+v).hidden=v!==b.dataset.v)});
+$('#litlist').innerHTML=list(Object.values(L).sort());
+</script>
+</body>
+</html>
